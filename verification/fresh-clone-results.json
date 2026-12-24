@@ -1,0 +1,9 @@
+{
+  "project": "fullstack-crm",
+  "clone": "PASS",
+  "commit": "4c8a96f4d45050c8449c27f293d8c0f74a8ad78a",
+  "install": [
+    "."
+  ],
+  "privateFilesExcluded": "PASS"
+}
