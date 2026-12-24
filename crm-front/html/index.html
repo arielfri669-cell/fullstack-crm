@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AF CRM | ניהול קשרי לקוחות</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <section id="authPage" class="auth-page">
+    <div class="auth-brand">
+      <div class="logo logo-large">AF</div>
+      <p class="eyebrow">Ariel Fridman</p>
+      <h1>הלקוחות שלך.<br><span>במקום אחד.</span></h1>
+      <p>מערכת CRM חכמה לניהול לידים, שירותים ומשתמשים.</p>
+      <div class="brand-feature">
+        <span>✓</span>
+        <div><strong>פשוטה לניהול</strong><small>כל הנתונים החשובים זמינים במבט אחד</small></div>
+      </div>
+      <div class="brand-feature">
+        <span>✓</span>
+        <div><strong>מותאמת לתפקיד</strong><small>הרשאות ותצוגה לפי סוג המשתמש</small></div>
+      </div>
+    </div>
+
+    <div class="auth-panel">
+      <div class="auth-card">
+        <div class="mobile-logo"><div class="logo">AF</div><strong>AF CRM</strong></div>
+        <div class="auth-tabs">
+          <button class="auth-tab active" data-auth-tab="login">התחברות</button>
+          <button class="auth-tab" data-auth-tab="register">הרשמה</button>
+        </div>
+
+        <form id="loginForm" class="auth-form">
+          <div class="form-heading">
+            <h2>טוב לראות אותך שוב</h2>
+            <p>הזן את פרטי ההתחברות שלך</p>
+          </div>
+          <label>כתובת אימייל
+            <input id="loginEmail" type="email" placeholder="name@example.com" required autocomplete="email">
+          </label>
+          <label>סיסמה
+            <input id="loginPassword" type="password" placeholder="לפחות 6 תווים" required autocomplete="current-password">
+          </label>
+          <button class="btn btn-primary btn-full" type="submit">התחברות למערכת</button>
+        </form>
+
+        <form id="registerForm" class="auth-form hidden">
+          <div class="form-heading">
+            <h2>יצירת חשבון חדש</h2>
+            <p>כל השדות נדרשים להרשמה</p>
+          </div>
+          <div class="form-grid">
+            <label>שם מלא<input name="name" minlength="2" maxlength="50" required></label>
+            <label>אימייל<input name="email" type="email" required></label>
+            <label>סיסמה<input name="password" type="password" minlength="6" maxlength="14" required></label>
+            <label>גיל<input name="age" type="number" min="18" required></label>
+            <label>טלפון<input name="phone" inputmode="numeric" pattern="[0-9]{10}" required></label>
+            <label>עיר<input name="city" minlength="3" required></label>
+            <label>מיקוד<input name="zipCode" minlength="5" maxlength="10" required></label>
+            <label>כתובת<input name="address" minlength="5" maxlength="100" required></label>
+          </div>
+          <button class="btn btn-primary btn-full" type="submit">יצירת חשבון</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <div id="appPage" class="app-shell hidden">
+    <aside class="sidebar">
+      <div class="sidebar-brand"><div class="logo">AF</div><div><strong>AF CRM</strong><small>ניהול קשרי לקוחות</small></div></div>
+      <nav id="mainNav">
+        <button class="nav-item active" data-view="dashboard"><span>▦</span> לוח בקרה</button>
+        <button class="nav-item" data-view="leads"><span>◎</span> לידים</button>
+        <button class="nav-item" data-view="services"><span>◇</span> שירותים</button>
+        <button id="usersNav" class="nav-item admin-only" data-view="users"><span>♙</span> משתמשים</button>
+        <button class="nav-item" data-view="profile"><span>◉</span> הפרופיל שלי</button>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="user-mini">
+          <img id="sidebarAvatar" src="https://ui-avatars.com/api/?name=AF&background=e8eefc&color=23429b" alt="">
+          <div><strong id="sidebarUser">משתמש</strong><small id="sidebarRole">user</small></div>
+        </div>
+        <button id="logoutBtn" class="logout-btn" title="התנתקות">↪</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button id="menuBtn" class="menu-btn" aria-label="פתיחת תפריט">☰</button>
+        <div><p id="pageEyebrow" class="eyebrow">AF CRM</p><h1 id="pageTitle">לוח בקרה</h1></div>
+        <div class="top-actions"><span id="todayDate"></span><span id="roleBadge" class="role-badge">user</span></div>
+      </header>
+
+      <section id="dashboardView" class="view active">
+        <div class="welcome">
+          <div><p class="eyebrow">סקירה יומית</p><h2>שלום, <span id="welcomeName">משתמש</span> 👋</h2><p>הנה תמונת המצב העדכנית של מערכת ה־CRM שלך.</p></div>
+          <button class="btn btn-primary manager-only" data-open-modal="leadModal">+ ליד חדש</button>
+        </div>
+        <div id="statsGrid" class="stats-grid"></div>
+        <div class="dashboard-grid">
+          <article class="panel">
+            <div class="panel-header"><div><p class="eyebrow">צינור המכירות</p><h3>לידים לפי סטטוס</h3></div></div>
+            <div id="statusBars" class="status-bars"></div>
+          </article>
+          <article class="panel">
+            <div class="panel-header"><div><p class="eyebrow">פעילות אחרונה</p><h3>לידים חדשים</h3></div><button class="text-btn" data-view-link="leads">לכל הלידים ←</button></div>
+            <div id="recentLeads" class="recent-list"></div>
+          </article>
+        </div>
+      </section>
+
+      <section id="leadsView" class="view">
+        <div class="section-tools">
+          <div class="search-box">⌕ <input id="leadSearch" type="search" placeholder="חיפוש לפי שם, אימייל או טלפון"></div>
+          <select id="leadStatusFilter"><option value="">כל הסטטוסים</option><option value="lead">ליד חדש</option><option value="in-progress">בטיפול</option><option value="converted">הומר</option><option value="lost">אבוד</option></select>
+          <button class="btn btn-primary manager-only" data-open-modal="leadModal">+ ליד חדש</button>
+        </div>
+        <div class="table-card"><div class="table-wrap"><table><thead><tr><th>ליד</th><th>טלפון</th><th>סטטוס</th><th>שירות</th><th>תאריך יצירה</th><th>פעולות</th></tr></thead><tbody id="leadsTable"></tbody></table></div><div id="leadsEmpty" class="empty hidden">לא נמצאו לידים להצגה</div></div>
+      </section>
+
+      <section id="servicesView" class="view">
+        <div class="section-tools">
+          <div class="search-box">⌕ <input id="serviceSearch" type="search" placeholder="חיפוש שירות"></div>
+          <button class="btn btn-primary manager-only" data-open-modal="serviceModal">+ שירות חדש</button>
+        </div>
+        <div id="servicesGrid" class="services-grid"></div>
+        <div id="servicesEmpty" class="empty hidden">לא נמצאו שירותים להצגה</div>
+      </section>
+
+      <section id="usersView" class="view">
+        <div class="section-tools">
+          <div class="search-box">⌕ <input id="userSearch" type="search" placeholder="חיפוש לפי שם או אימייל"></div>
+        </div>
+        <div class="table-card"><div class="table-wrap"><table><thead><tr><th>משתמש</th><th>טלפון</th><th>מיקום</th><th>תפקיד</th><th>תאריך הצטרפות</th><th>פעולות</th></tr></thead><tbody id="usersTable"></tbody></table></div><div id="usersEmpty" class="empty hidden">לא נמצאו משתמשים להצגה</div></div>
+      </section>
+
+      <section id="profileView" class="view">
+        <div class="profile-layout">
+          <article class="panel profile-card">
+            <div class="profile-image-wrap"><img id="profileImage" src="https://ui-avatars.com/api/?name=AF&background=e8eefc&color=23429b" alt="תמונת פרופיל"></div>
+            <h2 id="profileName">הפרופיל שלי</h2><p id="profileEmail"></p><span id="profileRole" class="role-badge">user</span>
+          </article>
+          <article class="panel">
+            <div class="panel-header"><div><p class="eyebrow">תמונת פרופיל</p><h3>העלאת תמונה חדשה</h3></div></div>
+            <form id="imageForm" class="upload-form">
+              <label id="dropZone" class="drop-zone"><span>☁</span><strong>בחר תמונה מהמחשב</strong><small>JPG, PNG או WEBP עד 5MB</small><input id="profileImageInput" type="file" accept="image/*" required></label>
+              <p id="selectedFile"></p>
+              <button class="btn btn-primary" type="submit">העלאת התמונה</button>
+            </form>
+          </article>
+        </div>
+      </section>
+
+      <footer>© <span id="year"></span> Ariel Fridman. כל הזכויות שמורות.</footer>
+    </main>
+  </div>
+
+  <div id="modalBackdrop" class="modal-backdrop hidden">
+    <div class="modal" role="dialog" aria-modal="true">
+      <button id="closeModalBtn" class="modal-close" aria-label="סגירה">×</button>
+      <div id="modalContent"></div>
+    </div>
+  </div>
+
+  <template id="leadFormTemplate">
+    <form id="leadForm" class="modal-form">
+      <input name="id" type="hidden">
+      <div class="form-heading"><p class="eyebrow">ניהול לידים</p><h2 data-form-title>ליד חדש</h2></div>
+      <div class="form-grid">
+        <label>שם מלא<input name="name" minlength="2" maxlength="50" required></label>
+        <label>אימייל<input name="email" type="email" required></label>
+        <label>טלפון<input name="phone" inputmode="numeric" pattern="[0-9]{10}" required></label>
+        <label>שירות<select name="serviceId" required></select></label>
+        <label>סטטוס<select name="status" required><option value="lead">ליד חדש</option><option value="in-progress">בטיפול</option><option value="converted">הומר</option><option value="lost">אבוד</option></select></label>
+      </div>
+      <div class="modal-actions"><button class="btn btn-secondary" type="button" data-close-modal>ביטול</button><button class="btn btn-primary" type="submit">שמירה</button></div>
+    </form>
+  </template>
+
+  <template id="serviceFormTemplate">
+    <form id="serviceForm" class="modal-form">
+      <input name="id" type="hidden">
+      <div class="form-heading"><p class="eyebrow">קטלוג השירותים</p><h2 data-form-title>שירות חדש</h2></div>
+      <label>שם השירות<input name="name" minlength="2" maxlength="100" required></label>
+      <label>תיאור<textarea name="description" minlength="3" maxlength="500" rows="4" required></textarea></label>
+      <div class="form-grid">
+        <label>מחיר ₪<input name="price" type="number" min="0" step="0.01" required></label>
+        <label class="checkbox-label"><input name="isActive" type="checkbox" checked> שירות פעיל</label>
+      </div>
+      <div class="modal-actions"><button class="btn btn-secondary" type="button" data-close-modal>ביטול</button><button class="btn btn-primary" type="submit">שמירה</button></div>
+    </form>
+  </template>
+
+  <script src="../js/app.js"></script>
+</body>
+</html>

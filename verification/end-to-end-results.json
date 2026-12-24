@@ -1,0 +1,69 @@
+{
+  "checks": [
+    {
+      "name": "Server starts against isolated database",
+      "status": "PASS"
+    },
+    {
+      "name": "Register synthetic user",
+      "status": "PASS"
+    },
+    {
+      "name": "Login manager fixture",
+      "status": "PASS"
+    },
+    {
+      "name": "Read own profile",
+      "status": "PASS"
+    },
+    {
+      "name": "Update own allowed profile field",
+      "status": "PASS"
+    },
+    {
+      "name": "Create service",
+      "status": "PASS"
+    },
+    {
+      "name": "Create lead",
+      "status": "PASS"
+    },
+    {
+      "name": "Update lead",
+      "status": "PASS"
+    },
+    {
+      "name": "List services",
+      "status": "PASS"
+    },
+    {
+      "name": "List leads",
+      "status": "PASS"
+    },
+    {
+      "name": "Browser login and dashboard load",
+      "status": "PASS"
+    },
+    {
+      "name": "Browser lead search",
+      "status": "PASS"
+    },
+    {
+      "name": "390px viewport has no horizontal overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "No browser runtime errors",
+      "status": "PASS"
+    },
+    {
+      "name": "Delete test lead",
+      "status": "PASS"
+    },
+    {
+      "name": "Delete test service",
+      "status": "PASS"
+    }
+  ],
+  "status": "PASS"
+}
